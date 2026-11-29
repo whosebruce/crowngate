@@ -46,6 +46,8 @@ if (mf) {
 
 const flow = $('flow'), steps = flow ? [...flow.querySelectorAll('li')] : [];
 const nav = $('nav');
+// on the home page the next section waits, invisible, in the upper half of the screen and fades in as the veil lands
+const gapsWrap = document.querySelector('.js #gaps > .wrap');
 
 /* ---------- home hero: scroll-scrubbed gate ---------- */
 const hero = $('hero');
@@ -117,7 +119,8 @@ function measure() {
     G.off = 0; G.drop = 0;
     if (set === 'tall') {
       // push the arch down a little on tall phones so the headline sits in the dark band
-      G.drop = 0;
+      // a small drop keeps the crown clear of the headline on tall phones
+      G.drop = (sh / vw > 1.6) ? 12 : 0;
       if (H < sh + G.drop) { H = sh + G.drop; W = H * ar; left = (vw - W) / 2; }
       top = G.drop;
       if (H - G.drop < sh) top = sh - H;
@@ -156,21 +159,28 @@ function heroFrame(force) {
   st.setProperty('--txt', clamp(t / .12).toFixed(4));
   st.setProperty('--fe', (1 - shift).toFixed(4));
   st.setProperty('--cue', clamp(1 - t * 10).toFixed(3));
-  const flash = clamp((t - .34) / .11) * .92, veil = ease(clamp((t - .45) / .08));
+  const flash = clamp((t - .34) / .11) * .92, veil = ease(clamp((t - .45) / .05));
   st.setProperty('--flash', flash.toFixed(4));
   st.setProperty('--veil', veil.toFixed(4));
   // the nav would sit as a muddy bar over the flash, so it steps aside until the veil has come down
   const navO = 1 - clamp(flash / .5) * (1 - clamp((veil - .5) / .5));
   if (nav) { nav.style.opacity = navO < .999 ? navO.toFixed(3) : ''; nav.classList.toggle('away', navO < .05); }
+  if (gapsWrap) {
+    const gv = Math.pow(veil, 1.5);   // tied to the veil: text only shows as the light goes down
+    gapsWrap.style.opacity = gv < 1 ? gv.toFixed(3) : '';
+    gapsWrap.style.visibility = gv < .01 ? 'hidden' : '';
+  }
 }
 
 function frame() {
   const y = scrollY, vh = M.vh;
-  if (nav) nav.classList.toggle('solid', hero ? y > M.heroTop + M.heroH - 90 : y > 40);
+  // solid as soon as the veil is down and the next section is on screen
+  if (nav) nav.classList.toggle('solid', hero ? (G.on ? (y - M.heroTop) / M.range >= .5 : y > M.heroTop + M.heroH - 90) : y > 40);
   if (hero && G.on) heroFrame(false);
   if (reduce) return;
   if (mf) {
-    const lit = Math.round(clamp((y + vh * .82 - M.mfTop) / (M.mfH + vh * .3)) * words.length);
+    // every word is lit by the time the whole block is in view
+    const lit = Math.round(clamp((y + vh * .85 - M.mfTop) / Math.max(1, M.mfH - vh * .15)) * words.length);
     if (lit !== M.lit) { M.lit = lit; words.forEach((w, i) => w.classList.toggle('on', i < lit)); }
   }
   if (flow) {

@@ -104,8 +104,8 @@ const ICON = {
 };
 const icon = k => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const GAPS = [
-  ['owners', 'Business owners', 'AI know-how and working systems.', 'Audits, agentic workflows and automations that run while you sleep.', 'deploy.html', 'See how we deploy'],
-  ['creators', 'Creators', 'Management and monetization.', 'Content systems, brand-deal operations and revenue setup.', 'creators.html', 'Creator management'],
+  ['owners', 'Business owners', 'AI know<span class="hy">-</span>how and working systems.', 'Audits, agentic workflows and automations that run while you sleep.', 'deploy.html', 'See how we deploy'],
+  ['creators', 'Creators', 'Management and monetization.', 'Content systems, brand<span class="hy">-</span>deal operations and revenue setup.', 'creators.html', 'Creator management'],
   ['artists', 'Artists', 'The upfront cost of videos, production and rollout.', 'Production at cost, rollout plans and a platform to be heard.', 'strait-wavs.html', 'strait.wavs'],
   ['traders', 'New traders and investors', 'Education, process and tools.', 'Crown Academy, the Real Players community and LEDGE.', 'real-players.html', 'Real Players'],
   ['community', 'Communities', 'Food access and local resources.', 'Nourish Net, an independent nonprofit running on technology we build.', 'nourish-net.html', 'Nourish Net'],
@@ -126,12 +126,12 @@ const FLOW = `<ol class="flow" id="flow">
       <li><span class="n">02</span><b>An agent qualifies it</b><span>It answers questions in your voice and asks yours.</span></li>
       <li><span class="n">03</span><b>It books the meeting</b><span>On your calendar, with reminders sent.</span></li>
       <li><span class="n">04</span><b>Your records update</b><span>CRM, sheet or inbox, without anyone typing.</span></li>
-      <li><span class="n">05</span><b>Follow-up runs itself</b><span>Until they buy, book or opt out. You review the wins.</span></li>
+      <li><span class="n">05</span><b>Follow<span class="hy">-</span>up runs itself</b><span>Until they buy, book or opt out. You review the wins.</span></li>
     </ol>`;
 const CGRID = `<div class="c-grid">
       <div class="rv"><span class="n">01</span><h3>Content systems</h3><p>Planning, clipping, captions and posting run on a schedule across every platform.</p></div>
       <div class="rv"><span class="n">02</span><h3>Monetization setup</h3><p>Memberships, digital products, storefronts and affiliate stacks, set up and tracked.</p></div>
-      <div class="rv"><span class="n">03</span><h3>Brand-deal ops</h3><p>Media kits, outreach, negotiation support and deliverable tracking.</p></div>
+      <div class="rv"><span class="n">03</span><h3>Brand<span class="hy">-</span>deal ops</h3><p>Media kits, outreach, negotiation support and deliverable tracking.</p></div>
       <div class="rv"><span class="n">04</span><h3>Growth reporting</h3><p>One weekly view of what grew, what earned, and what to do next.</p></div>
     </div>`;
 const TERMS = `<div class="terms rv"><div>10<span class="dash">–</span>20%<small>of the revenue we manage</small></div><div>$500<span class="dash">–</span>1,500<sub class="mo">/mo</sub><small>flat-fee option</small></div></div>`;
