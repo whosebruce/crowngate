@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crowngate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: confident, regal, plain-spoken; a modern holding company with a mission.
+IDEA: a gate. Scrolling opens it; every section past it is a door Crowngate opens for someone.
+PICTURE: a carved stone archway with a gold crown keystone and barred gold doors that swing open on scroll.
+COLOUR and TYPE: crown red field, ink stone, one gold accent, white; Archivo heavy for headlines, Cinzel only for the wordmark, Inter body.
+LAYOUT: pinned hero gate, sideways-scrolling "gaps" reel, lit manifesto, then Deploy, Creators, strait.wavs, In-house, Real Players, Give, structure, contact.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110a09);--ink:light-dark(#16100e,#f6eee8);--mute:light-dark(#5e5450,#b9aaa3);--zone:light-dark(#f7f1ed,#1b1210);--line:light-dark(#e7ddd7,#30221f);--red:#c3241a;--deep:light-dark(#9c160d,#5c0c07);--gold:#e8b746;--stone:#1b0a08}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute)}
+.kicker{font:600 14px/1.2 Inter,sans-serif;color:var(--red);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--gold);color:var(--stone);border-color:var(--gold)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+nav.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.mark{font:700 20px Cinzel,serif;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.mark svg{width:26px;height:20px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;text-decoration:none;font:600 14px Inter;padding:10px 12px;border-radius:999px}
+.links a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+@media(max-width:760px){.links a.opt{display:none}}
+
+/* hero */
+#hero{height:230vh;background:linear-gradient(180deg,#a3180f,#6f0c07);color:#fff;--p:0}
+:root[data-theme=dark] #hero{background:linear-gradient(180deg,#6d0f09,#2a0604)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #hero{background:linear-gradient(180deg,#6d0f09,#2a0604)}}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding:96px max(5vw,16px) 0;text-align:center}
+.htext{opacity:calc(1 - var(--p)*1.8);transform:translateY(calc(var(--p)*-60px))}
+.htext h1{font-size:clamp(38px,6.4vw,84px);font-weight:900;letter-spacing:-.03em;max-width:15ch;margin:0 auto 16px}
+.htext p{margin:0 auto 22px;color:#ffe2d6;font-size:clamp(16px,1.5vw,19px)}
+.hcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gatebox{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:0}
+.gate{height:100%;max-height:640px;width:auto;max-width:100%;transform-origin:50% 72%;transform:scale(calc(1 + var(--p)*1.25));overflow:visible}
+.door{transform-box:fill-box;transition:none}
+.door.l{transform-origin:left center;transform:scaleX(calc(1 - var(--p)*1.15))}
+.door.r{transform-origin:right center;transform:scaleX(calc(1 - var(--p)*1.15))}
+.through{opacity:calc(var(--p)*2 - .6);font:900 34px Archivo,sans-serif;fill:#7a0f09}
+.cue{position:absolute;bottom:18px;left:50%;translate:-50% 0;font-size:13px;color:#ffd9cc;opacity:calc(1 - var(--p)*4)}
+
+/* gaps reel */
+#gaps{background:var(--bg);position:relative}
+.gstick{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:90px 0 40px}
+.ghead{padding:0 max(5vw,16px);max-width:1240px;margin:0 auto 34px;width:100%}
+.track{display:flex;gap:22px;padding:0 max(5vw,16px);will-change:transform}
+.gap{flex:none;width:min(420px,82vw);border-radius:22px;padding:30px;background:var(--zone);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-height:400px}
+.gap .who{font:800 28px/1.1 Archivo}
+.gap dt{font:600 13px Inter;color:var(--mute)}
+.gap dd{margin:0 0 6px;font-size:16px}
+.gap .go{margin-top:auto;font:700 15px Archivo;color:var(--red);text-decoration:none}
+.gap svg{width:64px;height:64px}
+.gap.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.gap.hot dt{color:#ffd2c4}.gap.hot .go{color:var(--gold)}
+@media(max-width:899px){.gstick{position:static;min-height:0}.track{flex-direction:column;transform:none!important}.gap{width:100%;min-height:0}}
+
+/* manifesto */
+#manifesto{background:var(--stone);color:#fff}
+#mf{font:800 clamp(28px,4.4vw,58px)/1.15 Archivo,sans-serif;letter-spacing:-.02em;max-width:22ch;margin:0}
+#mf span{opacity:.18;transition:opacity .25s}
+#mf span.on{opacity:1}
+#mf span.g{color:var(--gold)}
+.sig{margin-top:34px;color:#cdb9b1;font-size:15px}
+
+/* deploy */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.tiers{display:grid;gap:14px;margin-top:28px}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.tier b{font:800 20px Archivo}
+.tier .pr{font:800 20px Archivo;color:var(--red);white-space:nowrap;text-align:right}
+.tier p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
+.flow{position:relative;padding-left:44px;list-style:none;margin:0;--k:0}
+.flow::before,.flow::after{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--line)}
+.flow::after{background:var(--red);transform-origin:top;transform:scaleY(var(--k))}
+.flow li{position:relative;padding:14px 0 22px}
+.flow li::before{content:"";position:absolute;left:-38px;top:18px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--line);z-index:1;transition:border-color .3s,background .3s}
+.flow li.on::before{border-color:var(--red);background:var(--gold)}
+.flow b{font:800 19px Archivo;display:block}
+.flow span{color:var(--mute);font-size:15px}
+.wf{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.wf span{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font:600 14px Inter}
+
+/* creators */
+#creators{background:var(--red);color:#fff}
+#creators .kicker{color:var(--gold)}
+#creators .lede{color:#ffd9cc}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.card{border-radius:20px;padding:26px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:#ffe2d6;font-size:15px}
+.price{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:30px;font:800 clamp(22px,2.6vw,30px) Archivo}
+.price small{display:block;font:500 14px Inter;color:#ffd2c4}
+
+/* strait.wavs */
+#wavs{background:#0d0d0f;color:#fff}
+#wavs .kicker{color:#9ef0d0}
+.wave{display:flex;align-items:center;gap:4px;height:180px;margin:34px 0}
+.wave i{flex:1;background:linear-gradient(#9ef0d0,#3ea7ff);border-radius:4px;height:var(--h);animation:pulse 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes pulse{to{height:calc(var(--h)*.35)}}
+.wcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.wcols b{font:800 20px Archivo;display:block;margin-bottom:6px}
+.wcols p{color:#b8b8c2;font-size:15px}
+.fund{margin-top:34px;padding:28px;border-radius:20px;border:1px solid #2a2a33;background:#15151a}
+.fund h3{margin-bottom:10px}
+
+/* in-house */
+.apps{margin-top:36px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 40px;align-items:center}
+.app>.screen{grid-column:2;grid-row:1/span 4;margin-top:0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.app>.screen{grid-column:auto;grid-row:auto;margin-top:8px}}
+.app{border-radius:22px;border:1px solid var(--line);padding:28px;background:var(--zone)}
+.app h3{font-size:28px;margin-bottom:6px}
+.screen{margin-top:20px;border-radius:14px;background:#101418;color:#e8eef2;padding:18px;font-size:13px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #222a31}
+.srow:last-child{border:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stats div{background:#182028;border-radius:10px;padding:10px}
+.stats b{display:block;font:800 18px Archivo}
+.up{color:#5fe0a0}.dn{color:#ff7b6b}
+.screen svg{width:100%;height:90px;display:block;margin-bottom:10px}
+.q{background:#fff;color:#16100e;border-radius:14px;padding:18px;margin-top:20px;font-size:14px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid #e7ddd7;border-radius:10px;margin-top:8px;cursor:pointer}
+.q label.right{border-color:#1f9d63;background:#eafaf1}
+
+/* real players */
+#players{background:var(--stone);color:#fff;position:relative;overflow:hidden}
+#players .kicker{color:var(--gold)}
+#players .lede{color:#cdb9b1}
+.mods{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.mods li{display:flex;gap:16px;align-items:baseline;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.mods b{font:800 17px Archivo;flex:none;width:7.5em;color:var(--gold)}
+.mods span{color:#e6d8d2;font-size:15px}
+@media(max-width:560px){.mods li{flex-direction:column;gap:2px}}
+.lock{border-radius:22px;padding:30px;background:linear-gradient(160deg,#2a110d,#150807);border:1px solid #3a1d18;text-align:center}
+.lock svg{width:90px;height:90px;margin-bottom:10px}
+.lock .btn{width:100%;justify-content:center;margin-top:12px}
+.lock .note{color:#b39f98;margin-top:14px}
+
+/* give */
+#give{background:var(--zone)}
+.give{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.give svg{width:clamp(120px,18vw,200px);height:auto}
+@media(max-width:600px){.give{grid-template-columns:minmax(0,1fr)}}
+
+/* structure */
+.tree{display:grid;gap:18px;margin-top:36px}
+.root{justify-self:center;padding:18px 30px;border-radius:16px;background:var(--red);color:#fff;font:700 22px Cinzel,serif;text-align:center}
+.root small{display:block;font:500 13px Inter;color:#ffd2c4}
+.branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+@media(max-width:860px){.branches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.branches{grid-template-columns:minmax(0,1fr)}}
+.br{border-radius:18px;padding:22px;border:1px solid var(--line);border-top:6px solid var(--gold)}
+.br h3{margin-bottom:10px}
+.br ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.br li{margin:4px 0}
+
+/* contact */
+#contact{background:linear-gradient(180deg,#a3180f,#6f0c07);color:#fff}
+form{display:grid;gap:14px;max-width:640px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+label.f{display:grid;gap:6px;font:600 14px Inter;color:#ffe2d6}
+input,select,textarea{font:16px Inter;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:#fff;min-height:48px}
+select option{color:#16100e}
+textarea{min-height:110px;resize:vertical}
+#sent{display:none;padding:16px 18px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--gold)}
+footer{background:var(--stone);color:#cdb9b1;padding:40px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+footer .mark{color:#fff}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+#hero{height:auto}.stick{position:static;height:auto;padding-bottom:40px}.gate{transform:none;max-height:420px}
+.door.l,.door.r{transform:none}.through{opacity:0}.htext{opacity:1;transform:none}.cue{display:none}
+.gstick{position:static}.track{flex-wrap:wrap;transform:none!important}
+.wave i{animation:none}.js .rv{opacity:1;transform:none;transition:none}#mf span{opacity:1}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav id="nav">
+  <a class="mark" href="#hero"><svg viewBox="0 0 26 20"><path d="M2 18 0 4l7 5 6-9 6 9 7-5-2 14Z" fill="#e8b746"/></svg>Crowngate</a>
+  <div class="links">
+    <a href="#deploy">Deploy</a>
+    <a href="#creators">Creators</a>
+    <a class="opt" href="#wavs">strait.wavs</a>
+    <a class="opt" href="#inhouse">Software</a>
+    <a href="#players">Real Players</a>
+    <a class="opt" href="#give">Give</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="stick">
+    <div class="htext">
+      <h1>AI that works for the business you own.</h1>
+      <p>Crowngate is an AI-native company. We put AI and agentic workflows to work for small businesses, creators and artists, then build the software that keeps them independent.</p>
+      <div class="hcta"><a class="btn fill" href="#contact">Book an AI audit</a><a class="btn" href="#gaps">Step through the gate</a></div>
+    </div>
+    <div class="gatebox">
+      <svg class="gate" viewBox="0 0 600 640" role="img" aria-label="A stone archway with a gold crown keystone and gold barred doors opening">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="70%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe7a8"/><stop offset="1" stop-color="#f0a03a"/></radialGradient>
+          <linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#2c100c"/><stop offset=".5" stop-color="#1b0a08"/><stop offset="1" stop-color="#341410"/></linearGradient>
+          <clipPath id="arch"><path d="M140 610V280A160 160 0 0 1 460 280V610Z"/></clipPath>
+          <g id="leaf">
+            <rect x="140" y="110" width="160" height="500" fill="#1b0a08" opacity=".35"/>
+            <g stroke="#e8b746" stroke-width="5" stroke-linecap="round">
+              <path d="M160 120V600M182 110V600M204 110V600M226 110V600M248 110V600M270 110V600M292 110V600"/>
+              <path d="M140 330H300M140 520H300M140 560H300" stroke-width="7"/>
+            </g>
+            <circle cx="220" cy="425" r="40" fill="none" stroke="#e8b746" stroke-width="7"/>
+            <path d="M200 432 194 410l13 8 13-18 13 18 13-8-6 22Z" fill="#e8b746"/>
+          </g>
+        </defs>
+        <ellipse cx="300" cy="628" rx="290" ry="14" fill="#000" opacity=".3"/>
+        <g clip-path="url(#arch)">
+          <rect x="140" y="100" width="320" height="510" fill="url(#glow)"/>
+          <circle cx="300" cy="470" r="70" fill="#fff"/>
+          <path d="M140 500Q300 455 460 500V610H140Z" fill="#f4c25e"/>
+          <path d="M140 545Q300 510 460 545V610H140Z" fill="#e8a23a"/>
+          <text class="through" x="300" y="330" text-anchor="middle">Step through.</text>
+          <g class="door l"><use href="#leaf"/></g>
+          <g class="door r"><use href="#leaf" transform="matrix(-1 0 0 1 600 0)"/></g>
+        </g>
+        <path d="M60 90H540V610H460V280A160 160 0 0 0 140 280V610H60Z" fill="url(#stone)"/>
+        <g stroke="#fff" stroke-opacity=".06" stroke-width="2"><path d="M60 180H120M480 180H540M60 270H130M470 270H540M60 360H140M460 360H540M60 450H140M460 450H540M60 540H140M460 540H540"/></g>
+        <path d="M140 610V280A160 160 0 0 1 460 280V610" fill="none" stroke="#e8b746" stroke-width="7"/>
+        <path d="M120 610V280A180 180 0 0 1 480 280V610" fill="none" stroke="#e8b746" stroke-width="2" opacity=".5"/>
+        <rect x="44" y="76" width="512" height="18" rx="3" fill="#e8b746"/>
+        <rect x="40" y="606" width="520" height="22" rx="3" fill="#2c100c"/>
+        <path d="M252 74 240 26l28 20 32-38 32 38 28-20-12 48Z" fill="#e8b746"/>
+        <circle cx="300" cy="8" r="7" fill="#e8b746"/>
+        <circle cx="90" cy="60" r="14" fill="#e8b746"/><circle cx="510" cy="60" r="14" fill="#e8b746"/>
+      </svg>
+      <span class="cue">Scroll to open</span>
+    </div>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="gstick">
+    <div class="ghead rv">
+      <span class="kicker">Why Crowngate exists</span>
+      <h2>Talent is everywhere. Access isn't.</h2>
+      <p class="lede" style="margin-top:14px">Owners, creators, artists and new investors don't lack drive. They lack the systems, tools and capital big companies take for granted. We build the bridge, then teach you to cross it.</p>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section id="manifesto" class="band">
+  <div class="wrap">
+    <p id="mf">Sovereign means owning your business, your craft and your time. We use AI to build, market, promote, sell and scale. We run every system in our own companies first, then we put it to work in yours.</p>
+    <p class="sig">The Crowngate standard</p>
+  </div>
+</section>
+
+<section id="deploy" class="band" style="background:var(--zone)">
+  <div class="wrap split">
+    <div>
+      <span class="kicker rv">Deploy</span>
+      <h2 class="rv">AI in your operations in weeks, not quarters.</h2>
+      <p class="lede rv d1" style="margin-top:16px">We find where your time and money leak, then build agents and automations that handle the work, using the tools you already have.</p>
+      <div class="tiers">
+        <div class="tier rv d1"><b>AI audit and roadmap</b><span class="pr">from $1,000</span><p>A review of your workflows, the five highest-return automations, and a build plan. Credited toward a sprint if you start within 30 days.</p></div>
+        <div class="tier rv d2"><b>Implementation sprint</b><span class="pr">from $3,000</span><p>Two to four weeks, fixed scope. We build, test and hand over working systems with training for your team.</p></div>
+        <div class="tier rv d3"><b>Monthly retainer</b><span class="pr">from $1,500/mo</span><p>Ongoing tuning, new workflows as you grow, and a direct line to the builders.</p></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="rv" style="margin-bottom:18px">What one agentic workflow looks like</h3>
+      <ol class="flow" id="flow">
+        <li><b>A lead comes in</b><span>From your site, DMs, email or a missed call.</span></li>
+        <li><b>An agent qualifies it</b><span>It answers questions in your voice and asks yours.</span></li>
+        <li><b>It books the meeting</b><span>On your calendar, with reminders sent.</span></li>
+        <li><b>Your records update</b><span>CRM, sheet or inbox, without anyone typing.</span></li>
+        <li><b>Follow-up runs itself</b><span>Until they buy, book or opt out. You review the wins.</span></li>
+      </ol>
+      <div class="wf rv">
+        <span>Lead intake</span><span>Content engine</span><span>Customer support desk</span><span>Sales outreach</span><span>Invoicing and bookkeeping prep</span><span>Weekly reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creators" class="band">
+  <div class="wrap">
+    <span class="kicker rv">Creator management</span>
+    <h2 class="rv">The same playbook, pointed at a channel.</h2>
+    <p class="lede rv d1" style="margin-top:16px">We run the business side of a creator's brand with AI-assisted systems, so the creator can stay on camera.</p>
+    <div class="cards">
+      <div class="card rv d1"><h3>Content systems</h3><p>Planning, clipping, captions and posting run on a schedule across every platform.</p></div>
+      <div class="card rv d2"><h3>Monetization setup</h3><p>Memberships, digital products, storefronts and affiliate stacks, set up and tracked.</p></div>
+      <div class="card rv d3"><h3>Brand-deal ops</h3><p>Media kits, outreach, negotiation support and deliverable tracking.</p></div>
+      <div class="card rv d3"><h3>Growth reporting</h3><p>One weekly view of what grew, what earned, and what to do next.</p></div>
+    </div>
+    <div class="price rv"><div>10–20%<small>of the revenue we manage</small></div><div>$500–1,500/mo<small>flat-fee option</small></div></div>
+  </div>
+</section>
+
+<section id="wavs" class="band">
+  <div class="wrap">
+    <span class="kicker rv">Create · strait.wavs</span>
+    <h2 class="rv">Underground sound, given a real stage.</h2>
+    <p class="lede rv d1" style="margin-top:16px;color:#b8b8c2">strait.wavs is our music brand and artist discovery platform, and the proof that Crowngate builds culture as well as code.</p>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="wcols">
+      <div class="rv"><b>STRAIT RADIO</b><p>Curated sets and shows that surface artists before everyone else finds them.</p></div>
+      <div class="rv d1"><b>STRAIT TAPES</b><p>Mixtapes and compilations that put new voices next to each other.</p></div>
+      <div class="rv d2"><b>The zine</b><p>Interviews, scenes and stories told by the people inside them.</p></div>
+    </div>
+    <div class="fund rv">
+      <h3>Closing the upfront cost gap</h3>
+      <p style="color:#b8b8c2">Music videos, production and rollout cost money before a song earns any. We help artists get there with AI-assisted creative and rollout plans, production at cost, and select revenue-share projects funded by Crowngate.</p>
+    </div>
+  </div>
+</section>
+
+<section id="inhouse" class="band">
+  <div class="wrap">
+    <span class="kicker rv">Built in-house</span>
+    <h2 class="rv">We run on our own software.</h2>
+    <p class="lede rv d1" style="margin-top:16px">Crowngate holds the code and IP for everything here. LEDGE is the first product out the gate, and every workflow we deploy for clients runs in our own companies first.</p>
+    <div class="apps">
+      <div class="app rv">
+        <h3>LEDGE</h3>
+        <p style="color:var(--mute)">The trading journal and money system for traders building toward full-time: journal, budget, CSV import and market news in one place.</p>
+        <div class="screen" aria-label="Sample LEDGE screen">
+          <div class="stats"><div>Win rate<b>54%</b></div><div>Avg R<b class="up">+1.8</b></div><div>Month<b class="up">+6.2%</b></div></div>
+          <svg viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M0 75 30 70 55 72 80 60 105 64 130 50 160 54 185 40 210 44 240 30 270 26 300 15" fill="none" stroke="#5fe0a0" stroke-width="3"/><path d="M0 75 30 70 55 72 80 60 105 64 130 50 160 54 185 40 210 44 240 30 270 26 300 15V90H0Z" fill="#5fe0a0" opacity=".12"/></svg>
+          <div class="srow"><span>Gold · long · plan followed</span><span class="up">+2.1R</span></div>
+          <div class="srow"><span>NQ · short · early exit</span><span class="dn">−0.6R</span></div>
+          <div class="srow"><span>Budget · trading capital</span><span>On track</span></div>
+        </div>
+        <p class="note" style="margin:0">Sample screen with illustrative data.</p>
+        <a class="btn" href="#players" style="justify-self:start">Explore LEDGE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="players" class="band">
+  <div class="wrap split">
+    <div>
+      <span class="kicker rv">Real Players</span>
+      <h2 class="rv">A community for building wealth with discipline.</h2>
+      <p class="lede rv d1" style="margin-top:16px">Real Players is where traders and investors learn the process, keep each other accountable and track the work. Members get Crown Academy, the full curriculum, and early access to LEDGE.</p>
+      <ul class="mods">
+        <li class="rv"><b>Foundations</b><span>Market structure, sessions and how price moves.</span></li>
+        <li class="rv d1"><b>Risk</b><span>Position sizing, stops and protecting capital first.</span></li>
+        <li class="rv d1"><b>The plan</b><span>Writing a trading plan and journaling it in LEDGE.</span></li>
+        <li class="rv d2"><b>Psychology</b><span>Process over outcome, and how to sit through losses.</span></li>
+        <li class="rv d3"><b>Review</b><span>Weekly reviews that turn data into better decisions.</span></li>
+      </ul>
+      <p class="note" style="color:#b39f98;margin-top:16px">Crown Academy is education and process only. Nothing in it is investment advice.</p>
+    </div>
+    <div class="lock rv d2">
+      <svg viewBox="0 0 90 90"><rect x="16" y="38" width="58" height="44" rx="10" fill="#e8b746"/><path d="M28 38V28a17 17 0 0 1 34 0v10" fill="none" stroke="#e8b746" stroke-width="8"/><path d="M36 64 33 52l7 4 5-8 5 8 7-4-3 12Z" fill="#1b0a08"/></svg>
+      <h3 style="font-size:26px">Crown Academy</h3>
+      <p style="color:#cdb9b1;margin:10px auto 0">Members-only. Sign in with Discord and your Real Players role unlocks the curriculum.</p>
+      <a class="btn fill" href="#players" id="gate">Members: sign in with Discord</a>
+      <a class="btn" href="#players">Join the Real Players Discord</a>
+      <a class="btn" href="#inhouse">Open the LEDGE page</a>
+      <p class="note">Preview: the Discord sign-in and invite link connect at launch.</p>
+    </div>
+  </div>
+</section>
+
+<section id="give" class="band">
+  <div class="wrap give">
+    <svg viewBox="0 0 200 200" class="rv" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="var(--red)"/><path d="M100 150c-34-22-52-42-52-64a26 26 0 0 1 52-6 26 26 0 0 1 52 6c0 22-18 42-52 64Z" fill="#e8b746"/><path d="M72 64 66 44l14 9 20-22 20 22 14-9-6 20Z" fill="#fff"/></svg>
+    <div>
+      <span class="kicker rv">Give · Nourish Net</span>
+      <h2 class="rv">Some gates should open for free.</h2>
+      <p class="lede rv d1" style="margin-top:16px">Nourish Net is an independent 501(c)(3) nonprofit working on community food access and resources. Crowngate builds and maintains the technology it runs on, so more of every dollar reaches people.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="kicker rv">How it fits together</span>
+    <h2 class="rv">One crown. Four gates.</h2>
+    <div class="tree">
+      <div class="root rv">Crowngate<small>Parent company · holds the brands, code and IP</small></div>
+      <div class="branches">
+        <div class="br rv"><h3>Build</h3><ul><li>AI deployment for small businesses</li><li>LEDGE</li><li>Agent workflows we deploy</li></ul></div>
+        <div class="br rv d1"><h3>Learn</h3><ul><li>Real Players community</li><li>Crown Academy curriculum</li></ul></div>
+        <div class="br rv d2"><h3>Create</h3><ul><li>Creator management</li><li>strait.wavs</li><li>Artist production support</li></ul></div>
+        <div class="br rv d3"><h3>Give</h3><ul><li>Nourish Net, an independent nonprofit partner</li><li>Technology built by Crowngate</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap split">
+    <div>
+      <span class="kicker rv" style="color:var(--gold)">Start here</span>
+      <h2 class="rv">Tell us what eats your week.</h2>
+      <p class="lede rv d1" style="margin-top:16px;color:#ffd9cc">Every engagement starts with an AI audit. Tell us where the hours go and we'll come back with what to automate first.</p>
+    </div>
+    <form id="form" class="rv d1">
+      <div class="two">
+        <label class="f">Your name<input id="fn" required autocomplete="name"></label>
+        <label class="f">Business<input id="fb" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label class="f">Email<input id="fe" type="email" required autocomplete="email"></label>
+        <label class="f">I'm interested in<select id="fi"><option>AI audit and roadmap</option><option>Implementation sprint</option><option>Monthly retainer</option><option>Creator management</option><option>strait.wavs and artist support</option><option>Real Players</option></select></label>
+      </div>
+      <label class="f">What would you hand to an AI first?<textarea id="fm" placeholder="Follow-ups, scheduling, content, invoicing..."></textarea></label>
+      <button class="btn fill" type="submit" style="justify-self:start">Request my audit</button>
+      <div id="sent" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#hero"><svg viewBox="0 0 26 20"><path d="M2 18 0 4l7 5 6-9 6 9 7-5-2 14Z" fill="#e8b746"/></svg>Crowngate</a>
+    <span>crowngate.io · Atlanta, Georgia</span>
+    <span>© 2026 Crowngate</span>
+  </div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = matchMedia('(min-width: 900px)');
+
+const gaps = [
+  {who:'Business owners', gap:'AI know-how and working systems.', close:'Audits, agentic workflows and automations that run while you sleep.', go:'#deploy', cta:'See how we deploy', icon:'<rect x="12" y="20" width="40" height="32" rx="4"/><path d="M24 20v-6h16v6M12 34h40"/>'},
+  {who:'Creators', gap:'Management and monetization.', close:'Content systems, brand-deal operations and revenue setup.', go:'#creators', cta:'Creator management', icon:'<rect x="10" y="16" width="34" height="28" rx="5"/><path d="M44 26l12-7v26l-12-7Z"/>', hot:true},
+  {who:'Artists', gap:'The upfront cost of videos, production and rollout.', close:'Production at cost, rollout plans and a platform to be heard.', go:'#wavs', cta:'strait.wavs', icon:'<circle cx="22" cy="46" r="8"/><circle cx="46" cy="40" r="8"/><path d="M30 46V14l24-6v32"/>'},
+  {who:'New traders and investors', gap:'Education, process and tools.', close:'Crown Academy, the Real Players community and LEDGE.', go:'#players', cta:'Real Players', icon:'<path d="M8 50l14-14 10 8 22-24"/><path d="M42 20h12v12"/>'},
+  {who:'Communities', gap:'Food access and local resources.', close:'Nourish Net, an independent nonprofit running on technology we build.', go:'#give', cta:'Nourish Net', icon:'<path d="M32 54C16 44 8 34 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 10-8 20-24 30Z"/>'}
+];
+const track = document.getElementById('track');
+track.innerHTML = gaps.map(g => `<article class="gap${g.hot?' hot':''}">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g.icon}</svg>
+  <div class="who">${g.who}</div>
+  <dl><dt>The gap</dt><dd>${g.gap}</dd><dt>How we close it</dt><dd>${g.close}</dd></dl>
+  <a class="go" href="${g.go}">${g.cta} →</a></article>`).join('');
+
+const wave = document.getElementById('wave');
+let w = '';
+for (let i = 0; i < 56; i++) {
+  const h = 20 + Math.abs(Math.sin(i * .45) * 70) + (i * 37 % 23);
+  w += `<i style="--h:${Math.min(h, 100)}%;--d:${(i % 9) * -.16}s"></i>`;
+}
+wave.innerHTML = w;
+
+const mf = document.getElementById('mf');
+const gold = ['Sovereign','own','build,','scale.','yours.'];
+mf.innerHTML = mf.textContent.trim().split(/\s+/).map(x => `<span class="${gold.some(g => x.startsWith(g)) ? 'g' : ''}">${x}</span> `).join('');
+const words = [...mf.querySelectorAll('span')];
+
+const hero = document.getElementById('hero');
+const gapSec = document.getElementById('gaps');
+const flow = document.getElementById('flow');
+const steps = [...flow.querySelectorAll('li')];
+const nav = document.getElementById('nav');
+const clamp = v => Math.max(0, Math.min(1, v));
+
+function sizeGaps() {
+  if (wide.matches && !reduce) {
+    gapSec.style.height = (track.scrollWidth - innerWidth + innerHeight * 1.2) + 'px';
+  } else {
+    gapSec.style.height = '';
+    track.style.transform = '';
+  }
+}
+
+function frame() {
+  const vh = innerHeight;
+  nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < 80);
+  if (!reduce) {
+    const hr = hero.getBoundingClientRect();
+    hero.style.setProperty('--p', clamp(-hr.top / (hr.height - vh)).toFixed(4));
+    if (wide.matches) {
+      const gr = gapSec.getBoundingClientRect();
+      const p = clamp(-gr.top / (gr.height - vh));
+      track.style.transform = `translateX(${-p * Math.max(0, track.scrollWidth - innerWidth)}px)`;
+    }
+    const mr = mf.getBoundingClientRect();
+    const mp = clamp((vh * .85 - mr.top) / (mr.height + vh * .35));
+    const lit = Math.round(mp * words.length);
+    words.forEach((s, i) => s.classList.toggle('on', i < lit));
+  }
+  const fr = flow.getBoundingClientRect();
+  const k = reduce ? 1 : clamp((vh * .75 - fr.top) / fr.height);
+  flow.style.setProperty('--k', k.toFixed(3));
+  steps.forEach((s, i) => s.classList.toggle('on', k >= i / (steps.length - 1) - .02));
+}
+
+let ticking = false;
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', () => { sizeGaps(); frame(); });
+wide.addEventListener('change', () => { sizeGaps(); frame(); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15, rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const out = document.getElementById('sent');
+  const name = document.getElementById('fn').value.trim();
+  out.textContent = `Thanks, ${name || 'friend'}. This is a preview, so nothing was sent. At launch this form goes straight to the Crowngate inbox.`;
+  out.style.display = 'block';
+});
+
+document.fonts && document.fonts.ready.then(() => { sizeGaps(); frame(); });
+sizeGaps(); frame();
+}
+</script>
+</body>
+</html>
