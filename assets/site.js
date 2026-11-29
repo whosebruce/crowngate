@@ -117,7 +117,7 @@ function measure() {
     G.off = 0; G.drop = 0;
     if (set === 'tall') {
       // push the arch down a little on tall phones so the headline sits in the dark band
-      G.drop = (sh / vw > 1.6) ? Math.min(sh * .075, 70) : 0;
+      G.drop = 0;
       if (H < sh + G.drop) { H = sh + G.drop; W = H * ar; left = (vw - W) / 2; }
       top = G.drop;
       if (H - G.drop < sh) top = sh - H;
@@ -130,7 +130,7 @@ function measure() {
     G.ly = set === 'tall' ? .6 : .58;
     G.cam.style.transformOrigin = `${(W * .5).toFixed(1)}px ${(H * G.ly).toFixed(1)}px`;
     G.dy = sh / 2 - (top + H * G.ly);
-    G.Z = set === 'tall' ? 4.2 : 4.4;
+    G.Z = 2.8;
     M.heroTop = absTop(hero); M.heroH = hero.offsetHeight; M.range = Math.max(1, M.heroH - vh);
   }
   if (mf) { M.mfTop = absTop(mf); M.mfH = mf.offsetHeight; }
@@ -143,21 +143,25 @@ function heroFrame(force) {
   const t = clamp((scrollY - M.heroTop) / M.range);
   if (!force && t === M.last) return;
   M.last = t;
-  const fi = Math.round(clamp(t / .5) * (G.N - 1));
+  const fi = Math.round(clamp(t / .48) * (G.N - 1));
   if (G.live && fi !== G.drawn) {
     const img = nearest(fi);
     if (img) { G.ctx.drawImage(img, 0, 0, G.canvas.width, G.canvas.height); G.drawn = G.frames[fi] ? fi : -1; }
   }
-  const shift = ease(clamp(t / .4));
-  const z = clamp((t - .4) / .3), ez = ease(z);
+  const shift = ease(clamp(t / .38));
+  const z = clamp((t - .33) / .29), ez = ease(z);
   const s = 1 + (G.Z - 1) * Math.pow(z, 1.6);
   G.cam.style.transform = `translate3d(${(-G.off * shift).toFixed(1)}px,${(G.dy * ez).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
   const st = G.stage.style;
-  st.setProperty('--txt', clamp(t / .13).toFixed(4));
+  st.setProperty('--txt', clamp(t / .12).toFixed(4));
   st.setProperty('--fe', (1 - shift).toFixed(4));
   st.setProperty('--cue', clamp(1 - t * 10).toFixed(3));
-  st.setProperty('--flash', (clamp((t - .52) / .14) * .9).toFixed(4));
-  st.setProperty('--veil', ease(clamp((t - .63) / .1)).toFixed(4));
+  const flash = clamp((t - .34) / .11) * .92, veil = ease(clamp((t - .45) / .08));
+  st.setProperty('--flash', flash.toFixed(4));
+  st.setProperty('--veil', veil.toFixed(4));
+  // the nav would sit as a muddy bar over the flash, so it steps aside until the veil has come down
+  const navO = 1 - clamp(flash / .5) * (1 - clamp((veil - .5) / .5));
+  if (nav) { nav.style.opacity = navO < .999 ? navO.toFixed(3) : ''; nav.classList.toggle('away', navO < .05); }
 }
 
 function frame() {
