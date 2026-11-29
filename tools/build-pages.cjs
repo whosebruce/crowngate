@@ -6,7 +6,7 @@ const path = require('path');
 const OUT = path.join(__dirname, '..') + path.sep;
 const SITE = 'https://crowngate.io/';
 const CROWN = '<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 0 4l7 5 6-9 6 9 7-5-2 14Z" fill="#e8b746"/></svg>';
-const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cinzel:wght@700&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..700&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Cinzel:wght@700&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..700&display=swap';
 const HERO_P = 'Crowngate is an AI-native company. We put AI and agentic workflows to work for small businesses, creators and artists, then build the software that keeps them independent.';
 
 const NAV = [

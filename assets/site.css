@@ -2,13 +2,13 @@
 Crowngate site styles. One look across every page.
 IDEA: a gate. The home hero opens it as you scroll; the four parts of the company are gates (I Build, II Learn, III Create, IV Give).
 MATERIAL: dark stone, oxblood, gold light. strait.wavs is the one cool room (body.cool).
-TYPE: Bodoni Moda display, Schibsted Grotesk reading, DM Mono labels and figures, Cinzel for the wordmark only.
+TYPE: Fraunces display, Schibsted Grotesk reading, DM Mono labels and figures, Cinzel for the wordmark only.
 */
 :root{color-scheme:dark;
 --bg:#0b0706;--bg2:#110b09;--bg3:#18100d;--ink:#f5ede5;--body:#dccfc6;--mute:#ad9c92;
 --gold:#e8b746;--gold2:#f7dc92;--gold3:#a5771f;--red:#c3241a;
 --hair:rgba(232,183,70,.3);--hair2:rgba(232,183,70,.15);
---fd:'Bodoni Moda',Didot,'Times New Roman',serif;--fb:'Schibsted Grotesk',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,Menlo,monospace;--fw:Cinzel,serif;
+--fd:Fraunces,Didot,'Times New Roman',serif;--fb:'Schibsted Grotesk',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,Menlo,monospace;--fw:Cinzel,serif;
 --gut:clamp(18px,5vw,80px);--nav:68px}
 *,*::before,*::after{box-sizing:border-box}
 *{min-width:0}
@@ -22,6 +22,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:500;color:var(--ink);margin:0;text-wr
 h1{font-size:clamp(46px,8vw,124px);line-height:1;letter-spacing:-.028em}
 h2{font-size:clamp(40px,5.8vw,92px);line-height:1.05;letter-spacing:-.022em}
 h3{font-size:clamp(24px,2.1vw,30px);line-height:1.12;letter-spacing:-.01em;font-weight:600}
+h1,h2,#mf,.terms>div,.br .rn,.pr,.sheet a{font-optical-sizing:none;font-variation-settings:'opsz' 36}
 h3,.flow b,.gapline dd,.mods b,.mini li,.faq dt,.wf li,.c-grid h3,.lr h3,.gp h3,.br h3{font-optical-sizing:none;font-variation-settings:'opsz' 14}
 h1 em,h2 em{font-style:italic;font-weight:500}
 p{margin:0 0 1em}
